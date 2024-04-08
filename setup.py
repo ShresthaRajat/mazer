@@ -15,7 +15,7 @@ requirements = ['flask==2.2.5',
                 'flask_graphql==2.0.1',
                 'turtleplus==0.1',
                 'svgwrite==1.4',
-                'pymongo==3.10.1',
+                'pymongo==4.6.3',
                 'bcrypt==3.1.7',
                 'python-dotenv==0.13.0'
                 ]
