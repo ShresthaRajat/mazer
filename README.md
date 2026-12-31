@@ -51,7 +51,8 @@ pytest
 
 The tests cover maze generation, SVG output and the GraphQL schema. The GitHub Actions workflow
 (`.github/workflows/pipeline.yml`) lints with flake8, runs pytest and builds the Docker image on pushes
-and pull requests to `master`.
+and pull requests to `master`. The Python jobs currently fail while setting up
+Python 3.7 and 3.8 on the GitHub runners; the Docker build job passes.
 
 ## Licence
 
