@@ -128,7 +128,7 @@ def register():
                 if pass1 == pass2:
                     if agree:
                         hashpass = bcrypt.hashpw(pass1, bcrypt.gensalt())
-                        users.insert({
+                        users.insert_one({
                             'name': request.form['username'],
                             'password': hashpass
                         })
@@ -171,7 +171,7 @@ def mazeadd():
                 return redirect(url_for('login'))
 
             maze_coll = client.db.maze
-            maze_coll.insert({'user': session['username'], 'seed': seed})
+            maze_coll.insert_one({'user': session['username'], 'seed': seed})
             return redirect(url_for('login'))
         else:
             flash('Adding Failed')
@@ -189,7 +189,7 @@ def mazedelete():
             print(type(delete_seed))
             x = delete_seed.split("/")[2].split(".")[0]
             print(x)
-            maze_coll.remove({
+            maze_coll.delete_many({
                 'user': session['username'],
                 'seed': x
             })
