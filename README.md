@@ -40,6 +40,26 @@ Example query:
 { getSvg(seed: "ABCD", showSolution: true) { seed svg } }
 ```
 
+## Growing a maze for animation
+
+Request a batch of random patterns at `/api`:
+
+```graphql
+{
+  getMazeLayers(count: 3, after: 0) {
+    points solution color seed layers
+  }
+}
+```
+
+Start with `after: 0` to include the centre. For each subsequent request, pass the previous
+`layers` value as `after` and append the returned points, solution and colours to the animation.
+Each pattern adds a different number of layers, so use `layers` even when `count` stays the same.
+Only the new geometry is generated. The server keeps no animation state.
+
+`count` defaults to 1 and accepts 1 to 100 patterns per request. Concatenate the returned seed
+strings to replay the same maze with `getMaze(seed: ...)`.
+
 ## Tests and CI
 
 With Python 3.7 or 3.8, from the repository root:

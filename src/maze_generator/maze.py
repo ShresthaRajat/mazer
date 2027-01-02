@@ -15,12 +15,13 @@ class Maze:
         [25, -25], [-25, -25]
     ]
 
-    def __init__(self, layer_approx=50, size=5, seed=""):
-        self.points = [] + Maze.mid
-        self.solution = [] + Maze.mid_solution
-        self.layers = 0
+    def __init__(self, layer_approx=50, size=5, seed="", *, start_layer=0):
+        # Continuations start at the previous outer edge, without another centre.
+        self.points = [] if start_layer else list(Maze.mid)
+        self.solution = [] if start_layer else list(Maze.mid_solution)
+        self.layers = start_layer
         self.seed = seed
-        self.color = [(0, 0, 0)]
+        self.color = [] if start_layer else [(0, 0, 0)]
         self.layer_approx = layer_approx
         self.size = size
         self.generate()
@@ -138,7 +139,7 @@ class Maze:
                 self.points = self.points + m
                 self.solution = self.solution + s
                 self.color.append(c)
-                if n > self.layer_approx:
+                if self.layer_approx is not None and n > self.layer_approx:
                     break
         else:
             _seed = self.seed
