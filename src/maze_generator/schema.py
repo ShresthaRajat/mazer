@@ -33,6 +33,13 @@ class MazeQuery(graphene.ObjectType):
         description="Generates the maze according to the size or seed"
     )
 
+    get_maze_layers = graphene.Field(
+        MazeType,
+        count=graphene.Int(description="Number of random patterns to append (1 to 100)"),
+        after=graphene.Int(description="The layers value from the previous batch, or 0 to start"),
+        description="Generate only the next batch of maze geometry for an animation"
+    )
+
     get_svg = graphene.Field(
         MazeSvgType,
         size=graphene.Int(description="The size of the maze to be to generated"),
@@ -44,6 +51,17 @@ class MazeQuery(graphene.ObjectType):
         color=graphene.Boolean(description="The parameter to color the layers of the maze (comming Soon!)"),
         description="Generates the maze according to the size or seed"
     )
+
+    def resolve_get_maze_layers(root, info, count=1, after=0):
+        if count is None or not 1 <= count <= 100:
+            raise ValueError("count must be between 1 and 100")
+        if after is None or after < 0:
+            raise ValueError("after must be non-negative")
+        # A pattern adds at most five layers of width 10 to the centre's
+        # radius of 30. Keep the coordinates within GraphQL's signed Int.
+        if 30 + 10 * (after + 5 * count) > 2**31 - 1:
+            raise ValueError("after is too large for the requested batch")
+        return mz.Maze(layer_approx=None, size=count, start_layer=after)
 
     def resolve_get_svg(root, info, size=7, layerApprox=50, seed="", showSolution=False, saveFile=False,
                         fileName="temp", color=False):
